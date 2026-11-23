@@ -35,7 +35,7 @@ func _ready() -> void:
 		push_error("Model Not Found.")
 		return;
 	
-	_llama.load_model(path, {"n_gpu_layers": 99});
+	_llama.load_model(path, {"n_gpu_layers": 33});
 	
 	var params := {
 		"n_ctx": 16000,
@@ -57,22 +57,22 @@ func _process(delta: float) -> void:
 		if _health_check > 1.0:
 			print("busy");
 			_health_check = 0;
-			_status_check += 1;
+			#_status_check += 1;
 		else:
 			_health_check += delta;
 			
-		if _status_check == 5:
-			print(_worker.get_latest_output());
-			_status_check = 0;
+		#if _status_check == 5:
+			#print(_worker.get_latest_output());
+			#_status_check = 0;
 	
 func set_rules_text():
 	var files: = Array(DirAccess.get_files_at('res://Assets/WandRuleFiles/'));
 	files.sort();
 	
-	for file in files:
-		
-		var path = 'res://Assets/WandRuleFiles/' + file
-		_rules_text += FileAccess.get_file_as_string(path) + "\n\n";
+	for i in files.size():
+		if i < 5:
+			var path = 'res://Assets/WandRuleFiles/' + files[i];
+			_rules_text += FileAccess.get_file_as_string(path) + "\n\n";
 
 func generate_wand(prompt_text) -> void:
 	if not _llama.context.is_initialized():
@@ -147,4 +147,6 @@ func _clean_assistant_output(text: String) -> String:
 	out = out.replace("<|im_end|>", "");
 	out = out.replace("<|im_end>", "");
 	out = out.replace("<|endoftext|>", "");
+	out = out.replace("```json", "");
+	out = out.replace("```", "");
 	return out.strip_edges();

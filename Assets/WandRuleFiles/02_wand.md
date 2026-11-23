@@ -1,85 +1,35 @@
 <wand_rules>
-# Getting Started
-Wands consist of Panels and connection to form relationships to one another that result in an output. You will always have to panel in a wand the entry panel and the exit panel in the panel array. These are required and must be generated when creating a wand.
+# Task
+Output one JSON object and nothing else. No explanation, no markdown fences. No triple backtick character or json string at beginning or end of the output.
 
-## JSON Template
-Follow this template you cannot change the names of the fields and the resources must be followed exactly.
+# Structure
+The top-level keys are exactly: parameters, variables, size, panels, connections.
 
-```
+- "parameters": an object, built using <parameter_rules>.
+- "variables": an object, built using <variable_rules>.
+- "size": one of 6, 8, 10, 12, 16.
+- "panels": an array. For now it MUST contain exactly two objects: the entry panel first, then the exit panel. Their format is in <panel_rules>. It is never empty.
+- "connections": always [].
+
+# Field rules:
+- "Param1": integer 0-13 (a number, not a string)
+- "Param2": integer 0-13 (a number, not a string)
+- "Type": exactly one of value in <output_types>
+- "Var 1", "Var 2", "Var 3": integer 0-100 (numbers, not strings)
+- "size": integer, one of 6, 8, 10, 12, 16 (a number, not quoted)
+- panels contain only: id, template, position, pins. No other keys.
+
+# Example output
 {
-	"parameters": {},
-	"variables": {},
-	"size": number,
-	"panels": [],
-	"connections": [],
-}
-```
-For "parameters" follow Parameter Rules resource.
-For "varaibles" follow Variable Rules resource.
-For "size" this can be 6,8,10,12, or 16. Not other value should be here.
-For "panels" use the wand creator personality and the list of panels to create a array of panel objects. Specifics can be found in the panels.md file.
-Ignore connections for now.
-
-## Resources
-- See <panel_rules>.
-- See <connection_rules>.
-- See <pin_rules>.
-- See <parameter_rules>.
-- See <variable_rules>.
-- See <wand_creator_rules>.
-
-# Steps
-
-## Step 1 Start with the JSON template.
-## Step 2 Create 0-3 parameter using Parameter Rules. Then modify the the template.
-## Step 3 Create 0-3 variables using Variable Rules. Then modify the the template.
-## Step 4 Create Entry & Exit Panels based on the panel rules. Then modify the the template.
-## Step 5 Select panels (panels.md) based on the chosen wand creator. Then modify the the template.
-## Step 8 Output final wand JSON.
-
-## Final Wand JSON EXAMPLE
-This example can be follow on what the final result might look like.
-```
-{
-	"parameters": {
-		"Param1": 4
-		"Param2": 6
-		"Type": "Poison"
-	},
-	"variables": {
-		"Var 1": 20
-	},
-	"size": 10,
+	"parameters": {"Param1": <integer 0-13>, "Type": <output_types>},
+	"variables": {"Var 1": <integer 0-100>},
+	"size": <6, 8, 10, 12, or 16>,
 	"panels": [
-		{
-			"template": "entry",
-			"position": [600, 400],
-			"size": 0
-		},
-		{
-			"template": "exit",
-			"position": [600, 400],
-			"size": 0
-		},
-		{
-			"template": "const2",
-			"position": [602, 780],
-			"size": 0
-		},
-		{
-			"template": "test_loop",
-			"position": [x, y],
-			"size": 2
-			"nested_panels": [
-				{
-					"template": "test_math",
-					"position": [x, y],
-					"size": 1
-				},
-			]
-		},
+		{"id": "entry", "template": "entry", "position": [600, 400], "pins": []},
+		{"id": "exit", "template": "exit", "position": [1300, 800], "pins": []}
 	],
-	"connections": [],
+	"connections": []
 }
-```
+
+Follow this shape. Parameters, Variable, Size value, and Connections change per wand, but "panels" always holds the entry and exit panels.
 </wand_rules>
