@@ -1,0 +1,17 @@
+{
+	"parameters": 
+	{
+		"Param1": {
+			"weight": 100,
+			"possible_defaults": [],
+		},
+		"Param2": {
+			"weight": 100,
+			"possible_defaults": [],
+		},
+		"Type": {
+			"weight": 100,
+			"possible_defaults": [],
+		},
+	}
+}

@@ -1,26 +1,6 @@
 {
 	"parameters": {
-		"Param1": "value1",
-		"Type": "wand"
-	},
-	"variables": {
-		"Var 1": "value 1",
-		"Var 2": "value 2",
-		"Var 3": "value 3"
-	},
-	"size": 10,
-	"panels": [
-		{
-			"id": "entry",
-			"template": "entry",
-			"position": [600, 400],
-			"pins": []
-		},
-		{
-			"id": "exit",
-			"template": "exit",
-			"position": [1300, 800],
-			"pins": []
-		}
-	]
+		"Param1": "a",
+		"Type": "a"
+	}
 }

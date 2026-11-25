@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://md51vpeuqv8"]
 
 [ext_resource type="Script" uid="uid://bix8krudobhcd" path="res://Components/Managers/DropManager.gd" id="1_rgh2o"]
+[ext_resource type="Script" uid="uid://kyto6da08n1a" path="res://Components/Wand/WandGenerator.gd" id="2_jw32o"]
 [ext_resource type="Script" uid="uid://cdnlfufr6b2nq" path="res://Scenes/mouse_tracker.gd" id="2_pbw6q"]
-[ext_resource type="Script" uid="uid://q20rxwmv1y4g" path="res://Components/AIGeneration/WandGenerator.gd" id="2_v1gob"]
 [ext_resource type="Texture2D" uid="uid://20j3wg8i1l5" path="res://Assets/Textures/PinTextures/PinDefault.tres" id="3_v1gob"]
 [ext_resource type="PackedScene" uid="uid://d0jg47rrgc5qi" path="res://Scenes/Wand/WandManager.tscn" id="6_v1gob"]
 [ext_resource type="Script" uid="uid://3wyx7yx4s5qg" path="res://Scenes/test_model.gd" id="7_jw32o"]
@@ -17,7 +17,7 @@ script = ExtResource("1_rgh2o")
 metadata/_custom_type_script = "uid://bix8krudobhcd"
 
 [node name="WandGenerator" type="Node" parent="Managers" unique_id=1683040757]
-script = ExtResource("2_v1gob")
+script = ExtResource("2_jw32o")
 metadata/_custom_type_script = "uid://q20rxwmv1y4g"
 
 [node name="MouseTracker" type="Node2D" parent="." unique_id=758852499]
