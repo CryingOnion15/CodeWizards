@@ -14,11 +14,15 @@ func _process(delta: float) -> void:
 func generate_wand(rarity = {}, personality = {}):
 	#Get base copy of rules then apply personality and rules.
 	rules_copy = rules_data.data.duplicate(true);
-	rules_copy.merge(rarity);
+	merge_rarity(rarity);
 	rules_copy.merge(personality);
 	
 	var wand = {
 		"parameters": generate_parameters(),
+		"variables": generate_variables(),
+		#"size": generate_size(),
+		#"panels": generate_panels(),
+		#"connections": generate_connections() #This might need to be done later not sure yet.
 	}
 	
 	print(wand);
@@ -28,13 +32,23 @@ func generate_parameters():
 	var param_rules = rules_copy.get("parameters", null);
 	
 	if param_rules:
-		var param1 = create_parameter(params, param_rules, "Param1");
-		if param1:
-			var param2 = create_parameter(params, param_rules, "Param2");
+		if create_parameter(params, param_rules, "Param1"):
+			create_parameter(params, param_rules, "Param2");
 			
-		var type = create_parameter(params, param_rules, "Type");
+		create_parameter(params, param_rules, "Type");
 	
 	return params;
+	
+func generate_variables():
+	var vars = {};
+	var var_rules = rules_copy.get("variables", null);
+	
+	if var_rules:
+		if create_variable(vars, var_rules, "Var1"):
+			if create_variable(vars, var_rules, "Var2"):
+				create_variable(vars, var_rules, "Var3");
+				
+	return vars;
 		
 func create_parameter(params, rules, param_name) -> bool:
 	var param = rules.get(param_name, null);
@@ -42,7 +56,46 @@ func create_parameter(params, rules, param_name) -> bool:
 		var weight = param.get("weight", 0);
 		var rand = randi() % 100 + 1
 		if(weight >= rand):
-			params.set(param_name, 4) #RandomValue later;
+			var defaults = param.get("possible_defaults", []);
+			if defaults.size() > 0:
+				var index = randi() % defaults.size();
+				params.set(param_name, defaults[index]);
+			else:
+				params.set(param_name, null);
+			
 			return true;
 		return false;	
 	return false;
+	
+func create_variable(vars, rules, var_name):
+	var var_obj = rules.get(var_name, null);
+	
+	if var_obj:
+		var weight = var_obj.get("weight", 0);
+		var rand = randi() % 100 + 1
+		if(weight >= rand):
+			var starters = var_obj.get("starting_value", []);
+			if starters.size() > 0:
+				var index = randi() % starters.size();
+				vars.set(var_name, starters[index]);
+				return true;
+			else:
+				push_error("No Starting Value Found!");
+				return false;
+				
+	return false;
+	
+func merge_rarity(rarity):
+	merge_by_key("parameters", rarity);
+	merge_by_key("variables", rarity);
+				
+func merge_by_key(key_name, alt_dict):
+	var params: Dictionary = rules_copy[key_name];
+	var params_alt: Dictionary = alt_dict.get(key_name, null);
+	
+	if params && params_alt:
+		for key in params_alt.keys():
+			if params.has(key):
+				params[key].merge(params_alt[key], true);
+			else:
+				params.set(key, params_alt[key].duplicate(true));
