@@ -112,7 +112,7 @@
 				"nest_weight": 60
 			},
 			{
-				"weight": 5,
+				"weight": 80,
 				"template": "test_loop",
 				"size": 2,
 				"nests_available": 3,

@@ -3,6 +3,8 @@ class_name WandGenerator extends Node
 var rules_data = preload('res://Assets/WandRuleFiles/WandRules.json');
 
 var rules_copy;
+var wand_size: int = 6;
+var current_panel_size = 0;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,12 +18,14 @@ func generate_wand(rarity = {}, personality = {}):
 	rules_copy = rules_data.data.duplicate(true);
 	merge_rarity(rarity);
 	rules_copy.merge(personality);
+	wand_size = generate_size();
+	current_panel_size = 0;
 	
 	var wand = {
 		"parameters": generate_parameters(),
 		"variables": generate_variables(),
-		"size": generate_size(),
-		#"panels": generate_panels(),
+		"size": wand_size,
+		"panels": generate_panels(),
 		#"connections": generate_connections() #This might need to be done later not sure yet.
 	}
 	
@@ -69,6 +73,25 @@ func generate_size():
 			break;
 			
 	return sizes[index].get("value", 6);
+	
+func generate_panels():
+	var panels = [];
+	var panel_rules = rules_copy.get("panels", null);
+	var max_pan: int = panel_rules.get("max_panels", 3);
+	var min_pan: int = panel_rules.get("min_panels", 3);
+	var templates = panel_rules.get("templates", []);
+	
+	if templates.size() > 0:
+		var panel_amount:int = randi() % (max_pan - min_pan) + min_pan;
+		
+		for i in range(panel_amount):
+			panels.push_back(create_panel(templates));
+		
+		return panels;
+	else:
+		push_error("NO TEMPLATES TO PICK FROM");
+		return [];
+
 		
 func create_parameter(params, rules, param_name) -> bool:
 	var param = rules.get(param_name, null);
@@ -104,6 +127,36 @@ func create_variable(vars, rules, var_name):
 				return false;
 				
 	return false;
+
+func create_panel(templates):
+	var filtered_t = templates.filter(check_valid_panel_size);
+	var total_weight: int = 0;
+	var weights = [];
+	
+	for template in filtered_t:
+		total_weight += template.get("weight", 0);
+		weights.push_back(total_weight);
+		
+	var selected = randi() % total_weight;
+	for i in range(weights.size()):
+		if selected < weights[i]:
+			return filtered_t[i].get("template", "Broken");
+			
+func add_panel_to_array_from_template(template, panels):
+	pass;
+	# Generate panel between the starting locations.
+	# Create the nests if this is a panel that has it.
+	
+	# Check if nesting is possible for this panel.
+	# If possible calculate the nest.
+	# Add to panel array or nest array of the panel.
+	
+	#Construct the panel object here and or nest a panel. This where decisions can be made.
+	#TODO much later when this want to be more gamified. There should be generation startegies made by the personalites. Maybe that could be defined by the nest chance. Not sure.
+func check_valid_panel_size(template):
+	var size = template.get("size", 0);
+	
+	return current_panel_size + size < wand_size;
 	
 func merge_rarity(rarity):
 	merge_by_key("parameters", rarity);
