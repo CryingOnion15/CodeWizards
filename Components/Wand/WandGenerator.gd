@@ -20,7 +20,7 @@ func generate_wand(rarity = {}, personality = {}):
 	var wand = {
 		"parameters": generate_parameters(),
 		"variables": generate_variables(),
-		#"size": generate_size(),
+		"size": generate_size(),
 		#"panels": generate_panels(),
 		#"connections": generate_connections() #This might need to be done later not sure yet.
 	}
@@ -49,6 +49,26 @@ func generate_variables():
 				create_variable(vars, var_rules, "Var3");
 				
 	return vars;
+	
+func generate_size():
+	var sizes = rules_copy.get("size", [6]);
+	var weights = [];
+	
+	var total_weight: int = 0;
+	for size in sizes:
+		var weight = size.get("weight", 0);
+		weights.push_back(weight + total_weight);
+		total_weight += weight;
+	
+	
+	var selected = randi() % total_weight;
+	var index = 0;
+	for i in range(weights.size()):
+		if selected < weights[i]:
+			index = i;
+			break;
+			
+	return sizes[index].get("value", 6);
 		
 func create_parameter(params, rules, param_name) -> bool:
 	var param = rules.get(param_name, null);
@@ -99,3 +119,6 @@ func merge_by_key(key_name, alt_dict):
 				params[key].merge(params_alt[key], true);
 			else:
 				params.set(key, params_alt[key].duplicate(true));
+
+func merge_array(key_name, alt_dict):
+	pass;

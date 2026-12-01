@@ -25,8 +25,106 @@
 			"starting_value": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
 		},
 		"Var3": {
-			"weight": 20,
+			"weight": 80,
 			"starting_value": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
 		},
-	}
+	},
+	"size": [{"weight": 20, "value": 6}, {"weight": 20, "value": 8}, {"weight": 80, "value": 10}],
+	"panels": {
+		"max_panels": 6,
+		"min_panels": 3,
+		"templates": [
+			{
+				"weight": 5,
+				"template": "const0",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const1",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const2",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const3",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const4",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const5",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const6",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const7",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const8",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const9",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const10",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const11",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const12",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "const13",
+				"size": 0
+			},
+			{
+				"weight": 5,
+				"template": "test_math",
+				"size": 1,
+				"can_nest": true,
+				"nest_weight": 60
+			},
+			{
+				"weight": 5,
+				"template": "test_loop",
+				"size": 2,
+				"nests_available": 3,
+				"nests": []
+			},
+			{
+				"weight": 5,
+				"template": "test_condition",
+				"size": 0,
+				"nests_available": 2,
+				"nests": []
+			}
+		],
+	},
 }
