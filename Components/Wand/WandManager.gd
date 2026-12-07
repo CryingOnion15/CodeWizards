@@ -29,20 +29,7 @@ func _ready() -> void:
 	
 	for data in wand_data:
 		var new_wand: Wand = wand_scene.instantiate();
-		wands.push_back(new_wand);
-		new_wand.set_meta_data(data);
-		wand_root.add_child(new_wand);
-		new_wand.wand_selected.connect(on_wand_selected);
-		
-		wand_graph.add_panel_to_graph(new_wand.entry_panel);
-		wand_graph.add_panel_to_graph(new_wand.exit_panel);
-		for panel in new_wand.code_panels:
-			wand_graph.add_panel_to_graph(panel);
-			if panel.is_nested:
-				var area = NestedPanelUtility.get_nest(panel.nested_under);
-				DropManager.drop_by_event(panel, area);
-			
-		new_wand.reset_wand();
+		add_wand(new_wand, data);
 	wand_graph.reset_graph();
 	
 	PinConnectionManager.verify_values();
@@ -138,3 +125,26 @@ func save_wands():
 	for wand in wands:
 		SaveDataUtility.add_or_update_wand(wand.id, wand.get_save_data());
 	SaveDataUtility.update_save_file();
+	
+func add_wand(wand: Wand, data = null):
+	wands.push_back(wand);
+
+	if data:
+		wand.set_meta_data(data);
+		
+	wand_root.add_child(wand);
+	wand.wand_selected.connect(on_wand_selected);
+	
+	wand_graph.add_panel_to_graph(wand.entry_panel);
+	wand_graph.add_panel_to_graph(wand.exit_panel);
+	for panel in wand.code_panels:
+		wand_graph.add_panel_to_graph(panel);
+		if panel.is_nested:
+			var area = NestedPanelUtility.get_nest(panel.nested_under);
+			DropManager.drop_by_event(panel, area);
+		
+	wand.reset_wand();
+
+func get_new_empty_wand():
+	var wand_scene = load(SaveDataUtility.get_data("wand_scene"));
+	return wand_scene.instantiate();

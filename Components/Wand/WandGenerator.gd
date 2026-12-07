@@ -31,6 +31,8 @@ func generate_wand(rarity = {}, personality = {}):
 	
 	print(wand);
 	
+	return wand;
+	
 func generate_parameters():
 	var params = {};
 	var param_rules = rules_copy.get("parameters", null);
@@ -79,18 +81,21 @@ func generate_panels():
 	var panel_rules = rules_copy.get("panels", null);
 	var max_pan: int = panel_rules.get("max_panels", 3);
 	var min_pan: int = panel_rules.get("min_panels", 3);
+	var columns = randi() % 3 + 4;
 	var templates = panel_rules.get("templates", []);
 	
+	add_panel_to_array_from_template("entry", panels, columns);
+	add_panel_to_array_from_template("exit", panels, columns);
+	
 	if templates.size() > 0:
-		var panel_amount:int = randi() % (max_pan - min_pan) + min_pan;
+		var panel_amount:int = randi() % (max_pan + 1 - min_pan) + min_pan;
 		
 		for i in range(panel_amount):
-			panels.push_back(create_panel(templates));
-		
-		return panels;
+			add_panel_to_array_from_template(create_panel_template(templates), panels, columns);		
 	else:
 		push_error("NO TEMPLATES TO PICK FROM");
-		return [];
+		
+	return panels;
 
 		
 func create_parameter(params, rules, param_name) -> bool:
@@ -128,7 +133,7 @@ func create_variable(vars, rules, var_name):
 				
 	return false;
 
-func create_panel(templates):
+func create_panel_template(templates):
 	var filtered_t = templates.filter(check_valid_panel_size);
 	var total_weight: int = 0;
 	var weights = [];
@@ -142,8 +147,13 @@ func create_panel(templates):
 		if selected < weights[i]:
 			return filtered_t[i].get("template", "Broken");
 			
-func add_panel_to_array_from_template(template, panels):
-	pass;
+func add_panel_to_array_from_template(template, panels, columns):
+	if(template == "entry"):
+		panels.push_back({'template': template, "col": 0});
+	elif(template == "exit"):
+		panels.push_back({'template': template, "col": columns - 1});
+	else:
+		panels.push_back({'template': template, "col": randi() % (columns - 2) + 1})
 	# Generate panel between the starting locations.
 	# Create the nests if this is a panel that has it.
 	

@@ -14,7 +14,7 @@ func init_panel():
 	super.init_panel();
 	
 	if not meta_data.is_empty():
-		var drop_ids = meta_data.get("dropAreas");
+		var drop_ids = meta_data.get("dropAreas", []);
 		if drop_ids.size() > 0:
 			for i in range(drop_areas.size()):
 				drop_areas[i].id = drop_ids[i];

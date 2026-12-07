@@ -214,6 +214,51 @@ func init_with_data():
 			new_panel.set_meta_data(panel);
 			
 		capacity = meta_data.get("capacity", 4);
+		
+func init_from_generation_data(data: Dictionary):
+	
+	#var wand = {
+		#"parameters": generate_parameters(),
+		#"variables": generate_variables(),
+		#"size": wand_size,
+		#"panels": generate_panels(),
+		##"connections": generate_connections() #This might need to be done later not sure yet.
+	#}
+	
+	if not data.is_empty():
+		parameter_map = data.get("parameters", {});
+		variable_map = data.get("variables", {});
+		capacity = data.get("size", 6);
+		
+		
+		var templates = data.get("panels", []);
+		
+		for t_data in templates:
+			var template = t_data.get("template", null);
+			
+			if template:
+				var p_data = PanelDatabase.get_panel(template);
+				var panel_scene = p_data.get("panelPath", "");
+			
+				if panel_scene != "":
+					var panel: CodePanel = (load(panel_scene) as PackedScene).instantiate();
+					var meta = p_data.get("data", {})
+					meta.set("template", template);
+					panel.set_meta_data(meta);
+					
+					
+					if template == "entry":
+						meta.set("position", [entry_start_location.x, entry_start_location.y]);
+						entry_panel = panel;
+					elif template == "exit":
+						meta.set("position", [exit_start_location.x, exit_start_location.y]);
+						exit_panel = panel;
+					else:
+						meta.set("position", [0, 0]);
+						code_panels.push_back(panel);
+						
+					panel.init_panel();
+			#connections TODO
 
 func set_meta_data(data: Dictionary):
 	meta_data = data;
