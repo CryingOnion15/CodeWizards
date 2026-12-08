@@ -2,72 +2,6 @@
 	"blocks": [
 		{
 			"data": {
-				"id": "571a1c12-3c94-af15-e73e-5a9bfd12c6fb",
-				"isNested": false,
-				"nestedUnder": "",
-				"pins": [
-					{
-						"connectedTo": "",
-						"connections": [],
-						"defaultValue": null,
-						"id": "7be11110-9c7a-653f-3a2a-229d30264f47",
-						"isHardcoded": false,
-						"isLocked": false,
-						"isNested": false,
-						"value": "571a1c12-3c94-af15-e73e-5a9bfd12c6fb:get_panel_reference"
-					},
-					{
-						"connectedTo": "",
-						"connections": [],
-						"defaultValue": 10.0,
-						"id": "a26d4bc9-7257-3861-8265-10b348e41f86",
-						"isHardcoded": false,
-						"isLocked": false,
-						"isNested": false,
-						"value": ""
-					},
-					{
-						"connectedTo": "",
-						"connections": [],
-						"defaultValue": null,
-						"id": "58abbc36-855c-78e6-51b7-938685dd8360",
-						"isHardcoded": false,
-						"isLocked": false,
-						"isNested": false,
-						"value": ""
-					},
-					{
-						"connectedTo": "",
-						"connections": [],
-						"defaultValue": null,
-						"id": "4111cef9-95f8-b312-6ffa-a0da0b201a55",
-						"isHardcoded": false,
-						"isLocked": false,
-						"isNested": false,
-						"value": ""
-					},
-					{
-						"connectedTo": "",
-						"connections": [],
-						"defaultValue": null,
-						"id": "344af9c5-64ea-c342-3c66-d0dde34ddfbe",
-						"isHardcoded": false,
-						"isLocked": false,
-						"isNested": false,
-						"value": "571a1c12-3c94-af15-e73e-5a9bfd12c6fb:get_panel_reference"
-					}
-				],
-				"position": [
-					4104.0,
-					4400.0
-				],
-				"template": "test_math",
-				"type": 0.0
-			},
-			"template": "test_math"
-		},
-		{
-			"data": {
 				"id": "858ea9ca-2b29-43d7-5ba9-541a732d0e8e",
 				"numberValue": 3.0,
 				"pins": [
@@ -161,6 +95,30 @@
 				"template": "const10"
 			},
 			"template": "const10"
+		},
+		{
+			"data": {
+				"id": "e9f133a4-64df-5dc3-1a39-01362e25b4c9",
+				"numberValue": 1.0,
+				"pins": [
+					{
+						"connectedTo": "",
+						"connections": [],
+						"defaultValue": null,
+						"id": "9b505dd2-1414-a2e7-b0ec-e9a5f2734829",
+						"isHardcoded": false,
+						"isLocked": false,
+						"isNested": false,
+						"value": "e9f133a4-64df-5dc3-1a39-01362e25b4c9:get_panel_value"
+					}
+				],
+				"position": [
+					4104.0,
+					4400.0
+				],
+				"template": "const1"
+			},
+			"template": "const1"
 		}
 	],
 	"wand_scene": "res://Scenes/Wand/Wand.tscn",
@@ -184,7 +142,7 @@
 						"connectedTo": "",
 						"connections": [],
 						"defaultValue": null,
-						"id": "36ddfa8b-0386-e956-2612-57a85133fe88",
+						"id": "cc5a4d5f-efc0-0af7-0fef-0076348b07bc",
 						"isHardcoded": false,
 						"isLocked": false,
 						"isNested": false,
@@ -194,7 +152,7 @@
 						"connectedTo": "",
 						"connections": [],
 						"defaultValue": null,
-						"id": "8591cc90-b7e9-5e37-15b2-3a666f2c200e",
+						"id": "da569eba-6c34-7c76-165b-cf75b1b602b5",
 						"isHardcoded": false,
 						"isLocked": false,
 						"isNested": false,
@@ -355,7 +313,7 @@
 						"connectedTo": "",
 						"connections": [],
 						"defaultValue": null,
-						"id": "7f159ba8-1035-4990-2c44-de576f3fd051",
+						"id": "8af646e2-26f8-0b7b-36ab-4c5a8c80c96a",
 						"isHardcoded": false,
 						"isLocked": false,
 						"isNested": false,
@@ -365,7 +323,7 @@
 						"connectedTo": "",
 						"connections": [],
 						"defaultValue": null,
-						"id": "5e3712c1-d7e7-8fd5-9f71-d4155adb80a9",
+						"id": "358fb145-920d-3678-19b0-40c0c3828f9a",
 						"isHardcoded": false,
 						"isLocked": false,
 						"isNested": false,
@@ -416,6 +374,225 @@
 			},
 			"variables": {
 				"Var 1": 57.0
+			}
+		},
+		{
+			"capacity": 6.0,
+			"entry_panel": {
+				"id": "288d0af8-d68e-db1a-0843-36ef8d270ca0",
+				"pins": [
+					{
+						"connectedTo": "",
+						"connections": [
+							{
+								"connector": "7be11110-9c7a-653f-3a2a-229d30264f47",
+								"hardcoded": false,
+								"owner": "a009858c-199d-8a21-d9f1-a8052c66965b"
+							}
+						],
+						"defaultValue": null,
+						"id": "a009858c-199d-8a21-d9f1-a8052c66965b",
+						"isHardcoded": false,
+						"isLocked": false,
+						"isNested": false,
+						"value": "288d0af8-d68e-db1a-0843-36ef8d270ca0:get_panel_reference"
+					},
+					{
+						"connectedTo": "",
+						"connections": [],
+						"defaultValue": null,
+						"id": "20d11cb3-8214-7fcd-beee-1b9d98cb2455",
+						"isHardcoded": false,
+						"isLocked": false,
+						"isNested": false,
+						"value": "288d0af8-d68e-db1a-0843-36ef8d270ca0:get_panel_value:Param1"
+					},
+					{
+						"connectedTo": "",
+						"connections": [],
+						"defaultValue": null,
+						"id": "4b47520b-7ff7-011b-3936-25879aa6d72f",
+						"isHardcoded": false,
+						"isLocked": false,
+						"isNested": false,
+						"value": "288d0af8-d68e-db1a-0843-36ef8d270ca0:get_panel_value:Param2"
+					}
+				],
+				"position": [
+					600.0,
+					400.0
+				],
+				"template": "entry"
+			},
+			"exit_panel": {
+				"id": "38289c63-1538-b333-c20c-0861e21c447d",
+				"pins": [
+					{
+						"connectedTo": "344af9c5-64ea-c342-3c66-d0dde34ddfbe",
+						"connections": [],
+						"defaultValue": null,
+						"id": "dacd0c99-fe98-34a0-6181-a6a306362801",
+						"isHardcoded": false,
+						"isLocked": false,
+						"isNested": false,
+						"value": "38289c63-1538-b333-c20c-0861e21c447d:get_panel_reference"
+					},
+					{
+						"connectedTo": "4111cef9-95f8-b312-6ffa-a0da0b201a55",
+						"connections": [],
+						"defaultValue": null,
+						"id": "778a1724-4b62-69e5-43df-262e6ccb26bf",
+						"isHardcoded": false,
+						"isLocked": false,
+						"isNested": false,
+						"value": ""
+					}
+				],
+				"position": [
+					1300.0,
+					800.0
+				],
+				"template": "exit"
+			},
+			"id": "95dc46a6-b5de-4d11-b60f-6493e6568da7",
+			"panels": [
+				{
+					"id": "177dab42-a927-c4ad-ede4-1b8972a530d9",
+					"numberValue": 10.0,
+					"pins": [
+						{
+							"connectedTo": "",
+							"connections": [
+								{
+									"connector": "58abbc36-855c-78e6-51b7-938685dd8360",
+									"hardcoded": false,
+									"owner": "7bd3c445-5340-be2b-abce-4f050903e75f"
+								}
+							],
+							"defaultValue": null,
+							"id": "7bd3c445-5340-be2b-abce-4f050903e75f",
+							"isHardcoded": false,
+							"isLocked": false,
+							"isNested": false,
+							"value": "177dab42-a927-c4ad-ede4-1b8972a530d9:get_panel_value"
+						}
+					],
+					"position": [
+						684.0,
+						660.0
+					],
+					"template": "const10"
+				},
+				{
+					"id": "d6d44810-f3a2-0648-3afd-09a8dc4dd38b",
+					"numberValue": 10.0,
+					"pins": [
+						{
+							"connectedTo": "",
+							"connections": [
+								{
+									"connector": "a26d4bc9-7257-3861-8265-10b348e41f86",
+									"hardcoded": false,
+									"owner": "5871ee90-8e6d-e544-d5ea-7c2c64d3bc4a"
+								}
+							],
+							"defaultValue": null,
+							"id": "5871ee90-8e6d-e544-d5ea-7c2c64d3bc4a",
+							"isHardcoded": false,
+							"isLocked": false,
+							"isNested": false,
+							"value": "d6d44810-f3a2-0648-3afd-09a8dc4dd38b:get_panel_value"
+						}
+					],
+					"position": [
+						621.0,
+						563.0
+					],
+					"template": "const10"
+				},
+				{
+					"id": "571a1c12-3c94-af15-e73e-5a9bfd12c6fb",
+					"isNested": false,
+					"nestedUnder": "",
+					"pins": [
+						{
+							"connectedTo": "a009858c-199d-8a21-d9f1-a8052c66965b",
+							"connections": [],
+							"defaultValue": null,
+							"id": "7be11110-9c7a-653f-3a2a-229d30264f47",
+							"isHardcoded": false,
+							"isLocked": false,
+							"isNested": false,
+							"value": "571a1c12-3c94-af15-e73e-5a9bfd12c6fb:get_panel_reference"
+						},
+						{
+							"connectedTo": "5871ee90-8e6d-e544-d5ea-7c2c64d3bc4a",
+							"connections": [],
+							"defaultValue": 10.0,
+							"id": "a26d4bc9-7257-3861-8265-10b348e41f86",
+							"isHardcoded": false,
+							"isLocked": false,
+							"isNested": false,
+							"value": ""
+						},
+						{
+							"connectedTo": "7bd3c445-5340-be2b-abce-4f050903e75f",
+							"connections": [],
+							"defaultValue": null,
+							"id": "58abbc36-855c-78e6-51b7-938685dd8360",
+							"isHardcoded": false,
+							"isLocked": false,
+							"isNested": false,
+							"value": ""
+						},
+						{
+							"connectedTo": "",
+							"connections": [
+								{
+									"connector": "778a1724-4b62-69e5-43df-262e6ccb26bf",
+									"hardcoded": false,
+									"owner": "4111cef9-95f8-b312-6ffa-a0da0b201a55"
+								}
+							],
+							"defaultValue": null,
+							"id": "4111cef9-95f8-b312-6ffa-a0da0b201a55",
+							"isHardcoded": false,
+							"isLocked": false,
+							"isNested": false,
+							"value": ""
+						},
+						{
+							"connectedTo": "",
+							"connections": [
+								{
+									"connector": "dacd0c99-fe98-34a0-6181-a6a306362801",
+									"hardcoded": false,
+									"owner": "344af9c5-64ea-c342-3c66-d0dde34ddfbe"
+								}
+							],
+							"defaultValue": null,
+							"id": "344af9c5-64ea-c342-3c66-d0dde34ddfbe",
+							"isHardcoded": false,
+							"isLocked": false,
+							"isNested": false,
+							"value": "571a1c12-3c94-af15-e73e-5a9bfd12c6fb:get_panel_reference"
+						}
+					],
+					"position": [
+						891.0,
+						540.0
+					],
+					"template": "test_math",
+					"type": 0.0
+				}
+			],
+			"parameters": {
+				"Param1": 12.0,
+				"Param2": 11.0
+			},
+			"variables": {
+				"Var1": 77.0,
+				"Var2": 100.0
 			}
 		}
 	]

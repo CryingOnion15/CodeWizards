@@ -4,7 +4,7 @@ var rules_data = preload('res://Assets/WandRuleFiles/WandRules.json');
 
 var rules_copy;
 var wand_size: int = 6;
-var current_panel_size = 0;
+var current_capacity = 0;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,7 +19,7 @@ func generate_wand(rarity = {}, personality = {}):
 	merge_rarity(rarity);
 	rules_copy.merge(personality);
 	wand_size = generate_size();
-	current_panel_size = 0;
+	current_capacity = 0;
 	
 	var wand = {
 		"parameters": generate_parameters(),
@@ -81,7 +81,7 @@ func generate_panels():
 	var panel_rules = rules_copy.get("panels", null);
 	var max_pan: int = panel_rules.get("max_panels", 3);
 	var min_pan: int = panel_rules.get("min_panels", 3);
-	var columns = randi() % 3 + 4;
+	var columns = randi() % 2 + 3;
 	var templates = panel_rules.get("templates", []);
 	
 	add_panel_to_array_from_template("entry", panels, columns);
@@ -95,7 +95,10 @@ func generate_panels():
 	else:
 		push_error("NO TEMPLATES TO PICK FROM");
 		
-	return panels;
+	return {
+		"cols": columns,
+		"templates": panels,
+	}
 
 		
 func create_parameter(params, rules, param_name) -> bool:
@@ -145,6 +148,7 @@ func create_panel_template(templates):
 	var selected = randi() % total_weight;
 	for i in range(weights.size()):
 		if selected < weights[i]:
+			current_capacity += filtered_t[i].get("size", 0);
 			return filtered_t[i].get("template", "Broken");
 			
 func add_panel_to_array_from_template(template, panels, columns):
@@ -153,7 +157,7 @@ func add_panel_to_array_from_template(template, panels, columns):
 	elif(template == "exit"):
 		panels.push_back({'template': template, "col": columns - 1});
 	else:
-		panels.push_back({'template': template, "col": randi() % (columns - 2) + 1})
+		panels.push_back({'template': template, "col": randi() % (columns - 1)})
 	# Generate panel between the starting locations.
 	# Create the nests if this is a panel that has it.
 	
@@ -166,7 +170,7 @@ func add_panel_to_array_from_template(template, panels, columns):
 func check_valid_panel_size(template):
 	var size = template.get("size", 0);
 	
-	return current_panel_size + size < wand_size;
+	return current_capacity + size < wand_size;
 	
 func merge_rarity(rarity):
 	merge_by_key("parameters", rarity);

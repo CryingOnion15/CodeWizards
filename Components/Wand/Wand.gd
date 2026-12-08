@@ -231,8 +231,16 @@ func init_from_generation_data(data: Dictionary):
 		capacity = data.get("size", 6);
 		
 		
-		var templates = data.get("panels", []);
+		var panel_obj = data.get("panels", []);
+		var columns = panel_obj.get("cols", 3);
+		var templates = panel_obj.get("templates", []);
 		
+		#Find the amount of columns generated and then get x locations.
+		var col_arrays = [];
+		for col in columns:
+			col_arrays.push_back([]);
+		
+		# Create all of the panels.
 		for t_data in templates:
 			var template = t_data.get("template", null);
 			
@@ -250,11 +258,32 @@ func init_from_generation_data(data: Dictionary):
 					if template == "entry":
 						meta.set("position", [entry_start_location.x, entry_start_location.y]);
 						entry_panel = panel;
+						
+						var column_assignment = t_data.get("col", 0);
+						col_arrays[column_assignment].push_back(panel);
+						
 					elif template == "exit":
 						meta.set("position", [exit_start_location.x, exit_start_location.y]);
 						exit_panel = panel;
+						
+						var column_assignment = t_data.get("col", columns - 1);
+						col_arrays[column_assignment].push_back(panel);
 					else:
-						meta.set("position", [0, 0]);
+						var column_assignment = t_data.get("col", 1);
+						
+						var offset = (exit_start_location.x - entry_start_location.x) / columns;
+						var x = entry_start_location.x + offset * column_assignment;
+						var y = entry_start_location.y - 10.0;
+						
+						for col_panel in col_arrays[column_assignment]:
+							y += col_panel.size.y;
+							y += 10.0;
+						
+						col_arrays[column_assignment].push_back(panel);
+						
+						print("Position X: %s, Y: %s" % [x, y])
+						
+						meta.set("position", [x, y]);
 						code_panels.push_back(panel);
 						
 					panel.init_panel();

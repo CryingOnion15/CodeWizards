@@ -37,72 +37,72 @@
 			{
 				"weight": 5,
 				"template": "const0",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const1",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const2",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const3",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const4",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const5",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const6",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const7",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const8",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const9",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const10",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const11",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const12",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
 				"template": "const13",
-				"size": 0
+				"size": 1
 			},
 			{
 				"weight": 5,
@@ -112,16 +112,16 @@
 				"nest_weight": 60
 			},
 			{
-				"weight": 80,
+				"weight": 5,
 				"template": "test_loop",
-				"size": 2,
+				"size": 3,
 				"nests_available": 3,
 				"nests": []
 			},
 			{
 				"weight": 5,
-				"template": "test_condition",
-				"size": 0,
+				"template": "test_cond",
+				"size": 2,
 				"nests_available": 2,
 				"nests": []
 			}
