@@ -127,6 +127,12 @@ func save_wands():
 	SaveDataUtility.update_save_file();
 	
 func add_wand(wand: Wand, data = null):
+	
+	if current_wand:
+		hide_wand_vars();
+		current_wand.reset_wand();
+		current_wand.remove_listener_to_graph(wand_graph);
+	
 	wands.push_back(wand);
 
 	if data:

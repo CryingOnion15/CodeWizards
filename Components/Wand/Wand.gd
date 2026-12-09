@@ -49,12 +49,13 @@ func _ready() -> void:
 		entry_panel = entry_scene.instantiate();
 		entry_panel.position = entry_start_location;
 		entry_panel.execution_started.connect(on_execute);
+		entry_panel.set_parameters(parameter_map);
 	
 	if(!exit_panel):
 		exit_panel = exit_scene.instantiate();
 		exit_panel.position = exit_start_location;
 	
-	entry_panel.set_parameters(parameter_map);
+	
 	
 	create_variables();
 	
@@ -196,6 +197,7 @@ func init_with_data():
 			entry_panel = entry.instantiate();
 			entry_panel.set_meta_data(entry_data);
 			entry_panel.execution_started.connect(on_execute);
+			entry_panel.set_parameters(parameter_map);
 		
 		var exit_data = meta_data.get("exit_panel", null);
 		if exit_data:
@@ -250,7 +252,7 @@ func init_from_generation_data(data: Dictionary):
 			
 				if panel_scene != "":
 					var panel: CodePanel = (load(panel_scene) as PackedScene).instantiate();
-					var meta = p_data.get("data", {})
+					var meta = p_data.get("data", {}).duplicate()
 					meta.set("template", template);
 					panel.set_meta_data(meta);
 					
@@ -258,6 +260,7 @@ func init_from_generation_data(data: Dictionary):
 					if template == "entry":
 						meta.set("position", [entry_start_location.x, entry_start_location.y]);
 						entry_panel = panel;
+						entry_panel.set_parameters(parameter_map);
 						
 						var column_assignment = t_data.get("col", 0);
 						col_arrays[column_assignment].push_back(panel);
@@ -273,7 +276,7 @@ func init_from_generation_data(data: Dictionary):
 						
 						var offset = (exit_start_location.x - entry_start_location.x) / columns;
 						var x = entry_start_location.x + offset * column_assignment;
-						var y = entry_start_location.y - 10.0;
+						var y = entry_start_location.y + (65.0 if column_assignment == 0 else 0.0);
 						
 						for col_panel in col_arrays[column_assignment]:
 							y += col_panel.size.y;
@@ -285,8 +288,9 @@ func init_from_generation_data(data: Dictionary):
 						
 						meta.set("position", [x, y]);
 						code_panels.push_back(panel);
-						
+					
 					panel.init_panel();
+					
 			#connections TODO
 
 func set_meta_data(data: Dictionary):

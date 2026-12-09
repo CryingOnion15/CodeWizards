@@ -141,15 +141,16 @@ func create_panel_template(templates):
 	var total_weight: int = 0;
 	var weights = [];
 	
-	for template in filtered_t:
-		total_weight += template.get("weight", 0);
-		weights.push_back(total_weight);
-		
-	var selected = randi() % total_weight;
-	for i in range(weights.size()):
-		if selected < weights[i]:
-			current_capacity += filtered_t[i].get("size", 0);
-			return filtered_t[i].get("template", "Broken");
+	if filtered_t.size() > 0:
+		for template in filtered_t:
+			total_weight += template.get("weight", 0);
+			weights.push_back(total_weight);
+			
+		var selected = randi() % total_weight;
+		for i in range(weights.size()):
+			if selected < weights[i]:
+				current_capacity += filtered_t[i].get("size", 0);
+				return filtered_t[i].get("template", "Broken");
 			
 func add_panel_to_array_from_template(template, panels, columns):
 	if(template == "entry"):
